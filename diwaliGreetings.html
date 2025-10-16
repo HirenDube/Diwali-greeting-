@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .diwali-glow {
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.4), 0 0 30px rgba(245, 158, 11, 0.3), 0 0 45px rgba(234, 88, 12, 0.2);
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+        }
+        /* Simple floating animation for decorative elements */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float-1 { animation: float 6s ease-in-out infinite; }
+        .animate-float-2 { animation: float 7s ease-in-out infinite reverse; }
+        .animate-float-3 { animation: float 5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-gray-900 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,119,6,0.3),rgba(255,255,255,0))] text-white overflow-hidden h-screen flex flex-col items-center justify-center p-4 relative">
+
+    <!-- Decorative floating diyas -->
+    <div class="absolute top-10 left-10 w-16 h-16 animate-float-1 opacity-70">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><path d="M50 75C25 75 25 90 25 90H75C75 90 75 75 50 75Z" fill="#F59E0B"/><path d="M50 25C45 40 40 50 50 75C60 50 55 40 50 25Z" fill="url(#flameGradient)"/><defs><linearGradient id="flameGradient" x1="50" y1="25" x2="50" y2="75" gradientUnits="userSpaceOnUse"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs></svg>
+    </div>
+     <div class="absolute bottom-20 right-10 w-20 h-20 animate-float-2 opacity-60">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><path d="M50 75C25 75 25 90 25 90H75C75 90 75 75 50 75Z" fill="#D97706"/><path d="M50 25C45 40 40 50 50 75C60 50 55 40 50 25Z" fill="url(#flameGradient2)"/><defs><linearGradient id="flameGradient2" x1="50" y1="25" x2="50" y2="75" gradientUnits="userSpaceOnUse"><stop stop-color="#FBBF24"/><stop offset="1" stop-color="#EF4444"/></linearGradient></defs></svg>
+    </div>
+    <div class="absolute bottom-1/2 left-20 w-12 h-12 animate-float-3 opacity-50">
+       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><path d="M50 75C25 75 25 90 25 90H75C75 90 75 75 50 75Z" fill="#F59E0B"/><path d="M50 25C45 40 40 50 50 75C60 50 55 40 50 25Z" fill="url(#flameGradient)"/></svg>
+    </div>
+
+    <!-- Main Content Card -->
+    <main class="w-full max-w-lg mx-auto bg-slate-800/50 backdrop-blur-sm border border-yellow-600/50 rounded-2xl p-6 md:p-8 text-center diwali-glow z-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-amber-400 text-glow animate-pulse">Happy Diwali!</h1>
+        
+        <div class="my-6">
+            <p class="text-xl md:text-2xl text-slate-200">Dear <span id="person-name" class="font-bold text-yellow-300">Friend</span>,</p>
+            <p class="mt-4 text-slate-300 text-base md:text-lg">
+                May the divine light of diyas spread peace, prosperity, happiness, and good health in your life.
+            </p>
+            <p class="mt-2 text-slate-300 text-base md:text-lg">Wishing you and your family a sparkling Diwali!</p>
+        </div>
+
+        <button id="share-button" class="mt-4 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 shadow-lg shadow-orange-600/30">
+            Send to another person
+        </button>
+    </main>
+    
+    <footer class="absolute bottom-4 text-xs text-slate-500 z-10">
+        Made by Divyang
+    </footer>
+
+    <!-- Share Modal -->
+    <div id="share-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-800 rounded-2xl p-8 w-full max-w-md border border-yellow-600/50 diwali-glow relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-slate-400 hover:text-white">&times;</button>
+            <h2 class="text-2xl font-bold text-amber-400 mb-4 text-center">Share a Greeting</h2>
+            <p class="text-slate-300 mb-4 text-center">Enter the name of the person you want to greet.</p>
+            
+            <input type="text" id="share-name-input" placeholder="Enter name here" class="w-full bg-slate-700 text-white border border-slate-600 rounded-lg p-3 text-center focus:outline-none focus:ring-2 focus:ring-amber-500">
+            
+            <button id="generate-url-button" class="w-full mt-4 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">
+                Generate Greeting Link
+            </button>
+
+            <div id="url-output-container" class="hidden mt-6">
+                <p class="text-slate-400 text-sm mb-2">Your link is ready:</p>
+                <div class="flex items-center space-x-2 bg-slate-900 border border-slate-700 rounded-lg p-2">
+                    <input type="text" id="generated-url" readonly class="bg-transparent text-amber-300 w-full outline-none text-sm">
+                    <button id="copy-url-button" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-4 rounded-md text-sm">Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const personNameElement = document.getElementById('person-name');
+            const shareButton = document.getElementById('share-button');
+            const shareModal = document.getElementById('share-modal');
+            const closeModalButton = document.getElementById('close-modal');
+            const shareNameInput = document.getElementById('share-name-input');
+            const generateUrlButton = document.getElementById('generate-url-button');
+            const urlOutputContainer = document.getElementById('url-output-container');
+            const generatedUrlInput = document.getElementById('generated-url');
+            const copyUrlButton = document.getElementById('copy-url-button');
+            
+            // 1. Get name from URL and display it
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name');
+            
+            if (name) {
+                // Sanitize the name to prevent HTML injection
+                const cleanName = name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                personNameElement.textContent = cleanName;
+            }
+
+            // 2. Share button functionality
+            shareButton.addEventListener('click', () => {
+                shareModal.classList.remove('hidden');
+            });
+
+            // 3. Close modal functionality
+            const closeModal = () => {
+                shareModal.classList.add('hidden');
+                urlOutputContainer.classList.add('hidden'); // Hide output on close
+                shareNameInput.value = ''; // Reset input
+                copyUrlButton.textContent = 'Copy'; // Reset copy button text
+            };
+            closeModalButton.addEventListener('click', closeModal);
+            shareModal.addEventListener('click', (e) => {
+                if (e.target === shareModal) {
+                    closeModal();
+                }
+            });
+            
+            // 4. Generate URL logic
+            generateUrlButton.addEventListener('click', () => {
+                const newName = shareNameInput.value.trim();
+                if (newName) {
+                    const encodedName = encodeURIComponent(newName);
+                    const newUrl = `${window.location.origin}${window.location.pathname}?name=${encodedName}`;
+                    generatedUrlInput.value = newUrl;
+                    urlOutputContainer.classList.remove('hidden');
+                    copyUrlButton.textContent = 'Copy'; // Reset button text if generating new link
+                }
+            });
+            
+            // 5. Copy URL logic
+            copyUrlButton.addEventListener('click', () => {
+                generatedUrlInput.select();
+                // For modern browsers, navigator.clipboard is preferred but may not work in all sandboxed environments
+                // Using execCommand as a robust fallback.
+                try {
+                    document.execCommand('copy');
+                    copyUrlButton.textContent = 'Copied!';
+                } catch (err) {
+                    console.error('Failed to copy: ', err);
+                    copyUrlButton.textContent = 'Error!';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
